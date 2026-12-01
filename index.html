@@ -94,13 +94,6 @@ main section > h2{position:relative}
 main section > h2::before{content:"";position:absolute;inset-inline-start:-2rem;top:.45em;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transform:translateX(50%)}
 @media (max-width:560px){main section > h2::before{inset-inline-start:-1.4rem;width:13px;height:13px}}
 
-/* type tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
-.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.35rem .95rem;font-weight:600}
-.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-.panel{background:var(--surface);border-radius:var(--r);padding:1.2rem 1.3rem;display:grid;gap:.4rem}
-.panel .en{direction:ltr;text-align:right;font-size:.9rem;color:var(--muted)}
-
 /* game */
 .game{background:var(--surface);border-radius:var(--r);padding:1.4rem 1.3rem;display:grid;gap:1rem}
 .meter{display:flex;gap:5px}
@@ -148,20 +141,6 @@ textarea{font:inherit;font-size:1rem;width:100%;min-height:9rem;background:var(-
 .num{font-family:var(--f-display);font-weight:600;font-size:1.6rem;font-variant-numeric:tabular-nums;user-select:all;direction:ltr}
 .call small{display:block;font-size:.85rem;color:var(--muted);line-height:1.3}
 
-/* flip cards */
-.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.9rem}
-.flip{display:grid;border:0;padding:0;background:none;text-align:right;perspective:900px}
-.face{grid-area:1/1;border-radius:var(--r);padding:1.1rem 1.15rem;display:grid;gap:.4rem;align-content:start;backface-visibility:hidden;transition:transform .5s ease}
-.front{background:var(--surface);border:1px solid var(--line)}
-.back{background:var(--accent-soft);transform:rotateY(180deg)}
-.flip.on .front{transform:rotateY(-180deg)}
-.flip.on .back{transform:rotateY(0)}
-.face .lbl{font-size:.8rem;font-weight:700;letter-spacing:.04em}
-.front .lbl{color:var(--amber)}
-.back .lbl{color:var(--accent)}
-.face q{font-family:var(--f-display);font-weight:500;font-size:1.15rem;line-height:1.4;quotes:"״" "״"}
-.face .hint{font-size:.85rem;color:var(--muted);margin-top:auto}
-@media (prefers-reduced-motion:reduce){.face{transition:none}}
 .tips{margin:0;padding-inline-start:1.2rem;display:grid;gap:.4rem}
 
 /* steps */
@@ -169,13 +148,56 @@ textarea{font:inherit;font-size:1rem;width:100%;min-height:9rem;background:var(-
 .steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem}
 .steps li::before{content:counter(s);font-family:var(--f-display);font-weight:600;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 
+/* types list */
+.types{display:grid}
+.type{display:grid;grid-template-columns:10rem 1fr;gap:1rem;padding-block:1rem;border-top:1px solid var(--line)}
+.type:first-child{border-top:0;padding-top:.2rem}
+.type h3{color:var(--accent)}
+.type .en{display:block;font-family:var(--f-body);font-weight:400;font-size:.85rem;color:var(--muted);direction:ltr;text-align:right}
+@media (max-width:560px){.type{grid-template-columns:1fr;gap:.3rem}}
+
+/* say pairs */
+.pairs{display:grid;gap:.6rem}
+.pair-h,.pair{display:grid;grid-template-columns:1fr 1.4fr;gap:.6rem}
+.pair-h span{font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.pair-h span:first-child{color:var(--amber)}
+.pair-h span:last-child{color:var(--accent)}
+.pair q{quotes:"״" "״";border-radius:14px;padding:.8rem 1rem;line-height:1.5;min-width:0}
+.pair q.no{color:var(--muted);background:var(--surface);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--amber) 55%,transparent);text-decoration-thickness:2px}
+.pair q.yes{background:var(--accent-soft);font-family:var(--f-display);font-weight:500}
+.pair q small{display:block;font-family:var(--f-body);font-weight:400;font-size:.85rem;color:var(--muted);margin-top:.3rem}
+@media (max-width:560px){.pair-h{display:none}.pair{grid-template-columns:1fr;gap:.3rem;padding-bottom:.4rem}}
+
 /* myths */
-.myths{display:grid;gap:.8rem}
-.myth{background:var(--surface);border-radius:var(--r);padding:1rem 1.15rem;display:grid;gap:.6rem}
+.myths{display:grid}
+.myth{display:grid;gap:.3rem;padding-block:1rem;border-top:1px solid var(--line)}
+.myth:first-child{border-top:0;padding-top:0}
 .myth .st{font-family:var(--f-display);font-weight:500;font-size:1.15rem}
-.myth .choices .btn{padding:.3rem 1rem;font-size:.95rem}
-.myth .ans{font-size:1rem}
-.myth .ans b{color:var(--accent)}
+.tag{font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:.1rem .55rem;margin-inline-end:.4rem;vertical-align:middle}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+  .pre{opacity:0;transform:translateY(18px)}
+  .rv{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .dot-end{animation:pop .4s 2.6s ease-out both,breathe 3.2s 3s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  .swap{animation:swapIn .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes swapIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  .unfold{animation:unfold .5s ease-out both}
+  @keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .meter i{transition:background-color .4s ease}
+  .bump{animation:bump .35s ease-out}
+  @keyframes bump{50%{transform:scale(1.25)}}
+  .group label{transition:color .25s ease}
+  .group input:checked{animation:tick .3s ease-out}
+  @keyframes tick{50%{transform:scale(1.3)}}
+  .seg button,.btn,.r{transition:background-color .25s ease,color .25s ease,transform .2s ease}
+  .btn:not(:disabled):hover{transform:translateY(-1px)}
+  main section > h2::before{transition:background-color .5s ease}
+  main section.seen > h2::before{background:var(--accent)}
+}
+.group label:has(input:checked){color:var(--accent)}
+.big{display:inline-block}
 
 /* resources */
 .res{display:grid}
@@ -206,7 +228,7 @@ footer .wrap{display:grid;gap:.6rem}
       <option value="signs">סימני אזהרה</option>
       <option value="talk">איך מדברים</option>
       <option value="school">לאנשי חינוך</option>
-      <option value="myths">נכון או לא?</option>
+      <option value="myths">מיתוסים</option>
       <option value="help">לאן פונים</option>
     </select>
     <a class="sos" href="#urgent">חירום</a>
@@ -249,9 +271,13 @@ footer .wrap{display:grid;gap:.6rem}
 
 <section id="types">
   <h2>מהן הפרעות אכילה</h2>
-  <p>במחלות האלה היחס לאוכל, למשקל ולגוף משתבש עד שהוא פוגע בבריאות ובחיים. הן מופיעות אצל בנות ובנים, בכל גיל ובכל משקל, ולרוב מתחילות בגיל ההתבגרות. בחרו סוג:</p>
-  <div class="tabs" role="tablist" aria-label="סוגי הפרעות אכילה" id="typeTabs"></div>
-  <div class="panel" role="tabpanel" id="typePanel" aria-live="polite"></div>
+  <p>במחלות האלה היחס לאוכל, למשקל ולגוף משתבש עד שהוא פוגע בבריאות ובחיים. הן מופיעות אצל בנות ובנים, בכל גיל ובכל משקל, ולרוב מתחילות בגיל ההתבגרות. אלה הסוגים העיקריים:</p>
+  <div class="types">
+    <div class="type"><h3>אנורקסיה<span class="en">Anorexia nervosa</span></h3><p>הגבלה חמורה של כמות האוכל, פחד עז מעלייה במשקל ותפיסה מעוותת של הגוף. אצל ילדים ומתבגרים הסימן יכול להיות דווקא <strong>הפסקה בעלייה הצפויה</strong> במשקל ובגובה, ולא רק ירידה.</p></div>
+    <div class="type"><h3>בולימיה<span class="en">Bulimia nervosa</span></h3><p>אכילה של כמות גדולה בזמן קצר עם תחושת אובדן שליטה, ואחריה ניסיון "לפצות": הקאה, משלשלים, צום או ספורט מופרז. המשקל לרוב תקין, ולכן קשה לזהות אותה מבחוץ.</p></div>
+    <div class="type"><h3>אכילה בולמוסית<span class="en">Binge eating disorder</span></h3><p>התקפים חוזרים של אכילה מרובה עם אובדן שליטה, בלי ניסיונות פיצוי. מלווה לרוב בבושה, באשמה ובאכילה בסתר. זו הפרעת האכילה השכיחה ביותר.</p></div>
+    <div class="type"><h3>ARFID<span class="en">Avoidant/restrictive food intake disorder</span></h3><p>הימנעות או הגבלה באכילה שאינה קשורה למשקל או למראה: פחד להיחנק או להקיא, רגישות חזקה למרקמים ולריחות, או חוסר עניין באוכל. שכיחה יותר בגילים צעירים ועלולה לפגוע בגדילה.</p></div>
+  </div>
   <p class="small muted">יש גם הפרעות שלא מתאימות בדיוק לאף הגדרה. הן מסוכנות באותה מידה ומצדיקות טיפול באותה מידה.</p>
 </section>
 
@@ -319,9 +345,16 @@ footer .wrap{display:grid;gap:.6rem}
 
 <section id="talk">
   <h2>איך פותחים שיחה</h2>
-  <p class="p-only">אין שיחה מושלמת. מה שחשוב הוא שהילד ירגיש שאתם דואגים ולא כועסים. בחרו זמן שקט, לא בזמן ארוחה ולא בזמן ויכוח. לחצו על כל כרטיס כדי לראות ניסוח שעובד טוב יותר.</p>
-  <p class="e-only">גם כאיש חינוך אפשר לפתוח בשיחה קצרה ועדינה, בזמן שקט ולא מול הכיתה. המטרה היא להראות לתלמיד שאכפת לכם, לא לחקור. לחצו על כל כרטיס כדי לראות ניסוח שעובד טוב יותר.</p>
-  <div class="flips" id="flips"></div>
+  <p class="p-only">אין שיחה מושלמת. מה שחשוב הוא שהילד ירגיש שאתם דואגים ולא כועסים. בחרו זמן שקט, לא בזמן ארוחה ולא בזמן ויכוח. כמה ניסוחים שעובדים טוב יותר:</p>
+  <p class="e-only">גם כאיש חינוך אפשר לפתוח בשיחה קצרה ועדינה, בזמן שקט ולא מול הכיתה. המטרה היא להראות לתלמיד שאכפת לכם, לא לחקור. כמה ניסוחים שעובדים טוב יותר:</p>
+  <div class="pairs">
+    <div class="pair-h" aria-hidden="true"><span>במקום לומר</span><span>נסו לומר</span></div>
+    <div class="pair"><q class="no">את נראית רזה מדי.</q><q class="yes">שמתי לב שבשבועות האחרונים את מדלגת על ארוחת צהריים, ואני דואג לך.</q></div>
+    <div class="pair"><q class="no">פשוט תאכל!</q><q class="yes">אני רואה שקשה לך עם האוכל עכשיו. אני כאן, ונעבור את זה ביחד.</q></div>
+    <div class="pair"><q class="no">יפה, ירדת קצת במשקל.</q><q class="yes">כיף לראות אותך צוחקת היום.<small>מחמאות על מה שהילד עושה ועל מי שהוא, לא על הגוף.</small></q></div>
+    <div class="pair"><q class="no">למה את עושה לנו את זה?</q><q class="yes">אני לא כועס עלייך. אני דואג, ולכן קבעתי לנו תור לרופא.</q></div>
+    <div class="pair"><q class="no">אם תסיים את הצלחת, תקבל…</q><q class="yes">אנחנו לא מתמקחים על אוכל. בוא נלך לרופא ונבין יחד מה יעזור.</q></div>
+  </div>
   <ul class="tips">
     <li>תארו התנהגות מסוימת שראיתם, ודברו על הרגשות שלכם.</li>
     <li>הקשיבו יותר משאתם מדברים, והיו מוכנים להכחשה או לכעס.</li>
@@ -343,9 +376,14 @@ footer .wrap{display:grid;gap:.6rem}
 </section>
 
 <section id="myths">
-  <h2>נכון או לא?</h2>
-  <p>כמה דברים שאנשים בטוחים בהם. מה דעתכם?</p>
-  <div class="myths" id="mythList"></div>
+  <h2>מיתוסים ועובדות</h2>
+  <div class="myths">
+    <div class="myth"><p class="st"><span class="tag">מיתוס</span> רק נערות סובלות מהפרעות אכילה.</p><p>גם בנים וגברים, בכל גיל ובכל רקע. אצל בנים זה מתבטא לפעמים בעיסוק מופרז בשרירים ובאימונים, ולכן מאבחנים אותם מאוחר יותר.</p></div>
+    <div class="myth"><p class="st"><span class="tag">מיתוס</span> אפשר לזהות הפרעת אכילה לפי המראה.</p><p>רוב האנשים עם הפרעת אכילה אינם רזים במיוחד. ילד במשקל תקין יכול להיות חולה מאוד.</p></div>
+    <div class="myth"><p class="st"><span class="tag">מיתוס</span> זה שלב שעובר מעצמו.</p><p>הפרעת אכילה היא מחלה עם גורמים ביולוגיים, נפשיים וסביבתיים. היא לא חולפת מעצמה ומצריכה טיפול מקצועי.</p></div>
+    <div class="myth"><p class="st"><span class="tag">מיתוס</span> ההורים אשמים.</p><p>הורים לא גורמים להפרעת אכילה. אצל ילדים ומתבגרים, טיפול שבו ההורים שותפים פעילים הוא מהגישות היעילות ביותר.</p></div>
+    <div class="myth"><p class="st"><span class="tag">מיתוס</span> אם הוא אוכל, הכול בסדר.</p><p>בבולימיה ובאכילה בולמוסית הילד אוכל, לפעמים הרבה. מה שקובע הוא היחס לאוכל ולגוף, ולא רק הכמות.</p></div>
+  </div>
 </section>
 
 <section id="help">
@@ -387,6 +425,7 @@ footer .wrap{display:grid;gap:.6rem}
   var $=function(s,r){return (r||document).querySelector(s)};
   var app=$('#app');
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   function copyText(text,btn,fallbackEl){
     var done=function(){var t=btn.textContent;btn.textContent='הועתק';setTimeout(function(){btn.textContent=t},1500)};
@@ -416,27 +455,6 @@ footer .wrap{display:grid;gap:.6rem}
   function prog(){var r=thread.getBoundingClientRect();var p=Math.min(1,Math.max(0,(innerHeight*0.45-r.top)/r.height));thread.style.setProperty('--p',(p*100).toFixed(1)+'%')}
   addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
 
-  /* types */
-  var types=[
-    {n:'אנורקסיה',en:'Anorexia nervosa',t:'הגבלה חמורה של כמות האוכל, פחד עז מעלייה במשקל ותפיסה מעוותת של הגוף. אצל ילדים ומתבגרים הסימן יכול להיות דווקא הפסקה בעלייה הצפויה במשקל ובגובה, ולא רק ירידה.'},
-    {n:'בולימיה',en:'Bulimia nervosa',t:'אכילה של כמות גדולה בזמן קצר עם תחושת אובדן שליטה, ואחריה ניסיון "לפצות": הקאה, משלשלים, צום או ספורט מופרז. המשקל לרוב תקין, ולכן קשה לזהות אותה מבחוץ.'},
-    {n:'אכילה בולמוסית',en:'Binge eating disorder',t:'התקפים חוזרים של אכילה מרובה עם אובדן שליטה, בלי ניסיונות פיצוי. מלווה לרוב בבושה, באשמה ובאכילה בסתר. זו הפרעת האכילה השכיחה ביותר.'},
-    {n:'ARFID',en:'Avoidant/restrictive food intake disorder',t:'הימנעות או הגבלה באכילה שאינה קשורה למשקל או למראה: פחד להיחנק או להקיא, רגישות חזקה למרקמים ולריחות, או חוסר עניין באוכל. שכיחה יותר בגילים צעירים ועלולה לפגוע בגדילה.'}
-  ];
-  var tabs=$('#typeTabs'),panel=$('#typePanel');
-  types.forEach(function(ty,i){
-    var b=document.createElement('button');b.type='button';b.role='tab';b.id='tab'+i;b.textContent=ty.n;b.setAttribute('aria-controls','typePanel');
-    b.onclick=function(){showType(i)};
-    b.onkeydown=function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){var j=(i+d+types.length)%types.length;showType(j);$('#tab'+j).focus()}};
-    tabs.appendChild(b);
-  });
-  function showType(i){
-    [].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
-    panel.setAttribute('aria-labelledby','tab'+i);
-    panel.innerHTML='<h3>'+esc(types[i].n)+'</h3><span class="en">'+esc(types[i].en)+'</span><p>'+esc(types[i].t)+'</p>';
-  }
-  showType(0);
-
   /* game */
   var scenes=[
     {s:'נועה, בת 9, אוכלת כמעט רק פסטה, אורז ועוף. בבדיקות אצל רופאת הילדים היא גדלה יפה לפי עקומת הגדילה.',a:'ok',e:'בררנות באוכל נפוצה מאוד בגיל הזה. כל עוד הגדילה תקינה והאכילה לא מלווה בפחד או במצוקה, זה לרוב שלב.'},
@@ -462,12 +480,13 @@ footer .wrap{display:grid;gap:.6rem}
     var sc=scenes[gi];
     game.innerHTML=meter()+'<span class="step-count">מצב '+(gi+1)+' מתוך '+scenes.length+'</span><p class="scene">'+esc(sc.s)+'</p><div class="choices"><button type="button" class="btn" data-a="ok">נשמע תקין</button><button type="button" class="btn warm" data-a="check">כדאי לבדוק</button></div><div id="gOut"></div>';
     [].forEach.call(game.querySelectorAll('[data-a]'),function(b){b.onclick=function(){answer(b.getAttribute('data-a'))}});
+    anim(game.querySelector('.scene'),'swap');
   }
   function answer(a){
     var sc=scenes[gi],right=a===sc.a;
     res.push(right);
     [].forEach.call(game.querySelectorAll('[data-a]'),function(b){b.disabled=true});
-    $('#gOut').innerHTML='<div class="verdict '+(sc.a==='ok'?'good':'check')+'"><b>'+(right?'נכון. ':'לא בדיוק. ')+(sc.a==='ok'?'בדרך כלל תקין':'סיבה לבדוק')+'</b><p>'+esc(sc.e)+'</p></div><div class="choices" style="margin-top:.8rem"><button type="button" class="btn solid" id="gGo">'+(gi===scenes.length-1?'לסיכום':'למצב הבא')+'</button></div>';
+    $('#gOut').innerHTML='<div class="unfold verdict '+(sc.a==='ok'?'good':'check')+'"><b>'+(right?'נכון. ':'לא בדיוק. ')+(sc.a==='ok'?'בדרך כלל תקין':'סיבה לבדוק')+'</b><p>'+esc(sc.e)+'</p></div><div class="choices" style="margin-top:.8rem"><button type="button" class="btn solid" id="gGo">'+(gi===scenes.length-1?'לסיכום':'למצב הבא')+'</button></div>';
     game.querySelector('.meter').outerHTML=meter();
     var go=$('#gGo');go.focus();go.onclick=function(){gi++;drawScene();var b=game.querySelector('button');if(b)b.focus()};
   }
@@ -484,13 +503,14 @@ footer .wrap{display:grid;gap:.6rem}
     if(wi<qs.length){
       wiz.innerHTML='<span class="step-count">שאלה '+(wi+1)+' מתוך 3</span><p class="q">'+qs[wi].q+'</p><p>'+qs[wi].h+'</p><div class="choices"><button type="button" class="btn solid" data-v="y">כן</button><button type="button" class="btn" data-v="n">לא</button><button type="button" class="btn" data-v="u">לא בטוח</button></div>';
       [].forEach.call(wiz.querySelectorAll('[data-v]'),function(b){b.onclick=function(){wa[wi]=b.getAttribute('data-v');wi++;drawWiz();var f=wiz.querySelector('button');if(f)f.focus()}});
+      anim(wiz.querySelector('.q'),'swap');
       return;
     }
     var yes=wa.indexOf('y')>-1,unsure=wa.indexOf('u')>-1,html;
     if(yes) html='<p class="q">כדאי לקבוע תור לרופא הילדים או לרופא המשפחה בימים הקרובים.</p><p>אמרו לרופא במפורש שאתם חוששים מהפרעת אכילה, והביאו את הסיכום מרשימת הסימנים. בינתיים, עברו על פרק "איך פותחים שיחה".</p>';
     else if(unsure) html='<p class="q">כשיש ספק, בודקים.</p><p>ביקור אצל רופא לא מזיק, וגם תשובה מרגיעה היא תוצאה טובה. אפשר גם להמשיך לשים לב שבוע־שבועיים ולענות שוב.</p>';
     else html='<p class="q">כרגע זה לא נשמע מדאיג.</p><p>המשיכו לשים לב. אם משהו משתנה, חזרו לשאלות. אם הדאגה לא מרפה, מותר לבדוק גם בלי סיבה "מספיק טובה".</p>';
-    wiz.innerHTML='<div class="result">'+html+'</div><div class="rule"><strong>תמיד סיבה לבדוק:</strong> הקאה אחרי אוכל, או שימוש במשלשלים כדי לרדת במשקל, גם אם זה קרה רק כמה פעמים.</div><div class="choices"><button type="button" class="btn" id="wAgain">לענות שוב</button></div>';
+    wiz.innerHTML='<div class="result unfold">'+html+'</div><div class="rule"><strong>תמיד סיבה לבדוק:</strong> הקאה אחרי אוכל, או שימוש במשלשלים כדי לרדת במשקל, גם אם זה קרה רק כמה פעמים.</div><div class="choices"><button type="button" class="btn" id="wAgain">לענות שוב</button></div>';
     $('#wAgain').onclick=function(){wi=0;wa=[];drawWiz();wiz.querySelector('button').focus()};
   }
   drawWiz();
@@ -510,7 +530,7 @@ footer .wrap{display:grid;gap:.6rem}
   var boxes=[].slice.call(gwrap.querySelectorAll('input'));
   function tally(){
     var n=boxes.filter(function(b){return b.checked}).length;
-    $('#count').textContent=n;
+    var c=$('#count');if(c.textContent!=String(n)){c.textContent=n;anim(c,'bump')}
     $('#countText').textContent=n===0?'סימנים מסומנים. סמנו את מה שראיתם בשבועות האחרונים.':n<3?'סימנים מסומנים. עברו על שלוש השאלות: האם זה נמשך, נוקשה, ויש לזה מחיר?':'סימנים מסומנים. זו הצטברות שמצדיקה בדיקה אצל רופא, במיוחד אם היא נמשכת כמה שבועות.';
   }
   boxes.forEach(function(b){b.onchange=tally});tally();
@@ -528,42 +548,16 @@ footer .wrap{display:grid;gap:.6rem}
   };
   $('#copySum').onclick=function(){copyText($('#sumText').value,this,$('#sumText'))};
 
-  /* flips */
-  var flips=[
-    ['את נראית רזה מדי.','שמתי לב שבשבועות האחרונים את מדלגת על ארוחת צהריים, ואני דואג לך.'],
-    ['פשוט תאכל!','אני רואה שקשה לך עם האוכל עכשיו. אני כאן, ונעבור את זה ביחד.'],
-    ['יפה, ירדת קצת במשקל.','כיף לראות אותך צוחקת היום. (מחמאות על מה שהוא עושה ומי שהוא, לא על הגוף.)'],
-    ['למה את עושה לנו את זה?','אני לא כועס עלייך. אני דואג, ולכן קבעתי לנו תור לרופא.'],
-    ['אם תסיים את הצלחת, תקבל…','אנחנו לא מתמקחים על אוכל. בוא נלך לרופא ונבין יחד מה יעזור.']
-  ];
-  var fw=$('#flips');
-  flips.forEach(function(f){
-    var b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');
-    b.innerHTML='<span class="face front"><span class="lbl">במקום לומר</span><q>'+esc(f[0])+'</q><span class="hint">לחצו לניסוח אחר</span></span><span class="face back"><span class="lbl">נסו לומר</span><q>'+esc(f[1])+'</q><span class="hint">לחצו לחזרה</span></span>';
-    b.onclick=function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on)};
-    fw.appendChild(b);
-  });
-
-  /* myths */
-  var myths=[
-    {s:'רק נערות סובלות מהפרעות אכילה.',t:false,e:'גם בנים וגברים, בכל גיל ובכל רקע. אצל בנים זה מתבטא לפעמים בעיסוק מופרז בשרירים ובאימונים, ולכן מאבחנים אותם מאוחר יותר.'},
-    {s:'ילד במשקל תקין יכול להיות חולה מאוד.',t:true,e:'רוב האנשים עם הפרעת אכילה אינם רזים במיוחד. אי אפשר לזהות את המחלה לפי המראה.'},
-    {s:'זה שלב שעובר מעצמו.',t:false,e:'הפרעת אכילה היא מחלה עם גורמים ביולוגיים, נפשיים וסביבתיים. היא לא חולפת מעצמה ומצריכה טיפול מקצועי.'},
-    {s:'הורים יכולים להיות חלק מרכזי בטיפול.',t:true,e:'הורים לא גורמים להפרעת אכילה. אצל ילדים ומתבגרים, טיפול שבו ההורים שותפים פעילים הוא מהגישות היעילות ביותר.'},
-    {s:'אם הוא אוכל, הכול בסדר.',t:false,e:'בבולימיה ובאכילה בולמוסית הילד אוכל, לפעמים הרבה. מה שקובע הוא היחס לאוכל ולגוף, ולא רק הכמות.'}
-  ];
-  var ml=$('#mythList');
-  myths.forEach(function(m){
-    var d=document.createElement('div');d.className='myth';
-    d.innerHTML='<p class="st">'+esc(m.s)+'</p><div class="choices"><button type="button" class="btn" data-t="1">נכון</button><button type="button" class="btn warm" data-t="0">לא נכון</button></div><p class="ans" aria-live="polite" hidden></p>';
-    [].forEach.call(d.querySelectorAll('[data-t]'),function(b){b.onclick=function(){
-      var guess=b.getAttribute('data-t')==='1',ans=d.querySelector('.ans');
-      ans.innerHTML='<b>'+(guess===m.t?'צדקתם. ':'לא בדיוק. ')+(m.t?'זה נכון.':'זה לא נכון.')+'</b> '+esc(m.e);
-      ans.hidden=false;
-      [].forEach.call(d.querySelectorAll('[data-t]'),function(x){x.disabled=true});
-    }});
-    ml.appendChild(d);
-  });
+  /* reveal on scroll: sections below the fold slide in once; never stays hidden */
+  var secs=[].slice.call(document.querySelectorAll('main section'));
+  function seen(sc){sc.classList.remove('pre');sc.classList.add('seen')}
+  var motionOk=false;try{motionOk=matchMedia('(prefers-reduced-motion: no-preference)').matches}catch(e){}
+  if(motionOk && innerHeight>0){
+    secs.forEach(function(sc){if(sc.getBoundingClientRect().top>innerHeight*0.9)sc.classList.add('pre','rv');else seen(sc)});
+    var check=function(){var h=innerHeight;secs.forEach(function(sc){if(sc.classList.contains('pre')){var r=sc.getBoundingClientRect();if(r.top<h*0.88||h===0)seen(sc)}})};
+    addEventListener('scroll',check,{passive:true});addEventListener('resize',check);
+    setTimeout(function(){secs.forEach(function(sc){if(sc.getBoundingClientRect().top<innerHeight*0.88)seen(sc)})},60);
+  }else secs.forEach(seen);
 
   /* copy numbers */
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(el){
