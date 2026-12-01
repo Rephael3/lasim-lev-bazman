@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="דף מידע אינטראקטיבי להורים ולאנשי חינוך על הפרעות אכילה: מתי לחשוש, סימני אזהרה, איך מדברים ולאן פונים בישראל.">
+<meta name="description" content="דף מידע להורים ולאנשי חינוך על הפרעות אכילה: מתי לחשוש, סימני אזהרה, איך מדברים, לאן פונים, ופנייה לפסיכולוג.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>לשים לב בזמן</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -199,6 +199,41 @@ textarea{font:inherit;font-size:1rem;width:100%;min-height:9rem;background:var(-
 .group label:has(input:checked){color:var(--accent)}
 .big{display:inline-block}
 
+/* parent/educator blocks */
+.stack-sm{display:grid;gap:1rem}
+.e-only.stack-sm{display:none}
+.aud-edu .e-only.stack-sm{display:grid}
+.aud-edu .p-only.stack-sm{display:none}
+.cmp{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.cmp-h,.cmp-r{display:grid;grid-template-columns:1fr 1fr}
+.cmp-h span{font-family:var(--f-display);font-weight:600;padding:.7rem 1rem;font-size:1rem}
+.cmp-h span:first-child{background:var(--accent-soft);color:var(--accent)}
+.cmp-h span:last-child{background:var(--amber-soft);color:var(--amber)}
+.cmp-r span{padding:.7rem 1rem;font-size:1rem;line-height:1.5;border-top:1px solid var(--line);min-width:0}
+.cmp-r span:first-child{border-inline-end:1px solid var(--line)}
+.q3{margin:0;padding-inline-start:1.3rem;display:grid;gap:.5rem}
+
+/* referral */
+.notice{background:var(--alert-soft);border-inline-start:4px solid var(--alert);border-radius:10px;padding:.7rem 1rem;font-size:1rem}
+.refer-form{background:var(--surface);border-radius:var(--r);padding:1.3rem;display:grid;gap:1rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem}
+.field{display:grid;gap:.3rem;min-width:0}
+.field label{font-weight:600;font-size:1rem}
+.field input,.field select{font:inherit;font-size:1rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%}
+.field input:focus,.field select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.98rem;line-height:1.5}
+.consent input{margin-top:.25rem;width:1.15rem;height:1.15rem;accent-color:var(--accent);flex:none}
+#formMsg:empty{display:none}
+#formMsg.err{color:var(--alert);font-weight:600}
+#formMsg.ok{color:var(--accent);font-weight:700}
+.mic-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:currentColor;margin-inline-end:.45rem;vertical-align:middle}
+#mic.rec{border-color:var(--alert);color:var(--alert)}
+@keyframes micPulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:no-preference){#mic.rec .mic-dot{animation:micPulse 1.2s ease-in-out infinite}}
+.letter{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:1.1rem 1.2rem;display:grid;gap:.6rem}
+.letter pre{margin:0;white-space:pre-wrap;font-family:var(--f-body);font-size:1rem;line-height:1.6;direction:rtl}
+
 /* resources */
 .res{display:grid}
 .r{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;padding-block:1rem;border-top:1px solid var(--line)}
@@ -223,9 +258,10 @@ footer .wrap{display:grid;gap:.6rem}
     <select id="jump">
       <option value="">מעבר לפרק…</option>
       <option value="types">סוגי ההפרעות</option>
-      <option value="worry">תקין או לבדוק?</option>
+      <option value="worry">מתי לחשוש</option>
       <option value="three">שלוש שאלות</option>
       <option value="signs">סימני אזהרה</option>
+      <option value="refer">פנייה לפסיכולוג</option>
       <option value="talk">איך מדברים</option>
       <option value="school">לאנשי חינוך</option>
       <option value="myths">מיתוסים</option>
@@ -240,7 +276,7 @@ footer .wrap{display:grid;gap:.6rem}
     <div class="hero-text">
       <span class="muted small" style="font-weight:600">מידע על הפרעות אכילה</span>
       <h1>לשים לב בזמן</h1>
-      <p class="lead p-only">דואגים לילד שלכם? כאן תוכלו להבין מה רגיל ומה לא, להתאמן על השיחה ולדעת לאן פונים.</p>
+      <p class="lead p-only">דואגים לילד שלכם? כאן תמצאו מה רגיל ומה לא, איך מדברים על זה ולאן פונים, וגם אפשרות לשלוח פנייה לפסיכולוג.</p>
       <p class="lead e-only">דואגים לתלמיד? כאן תוכלו להבין מה רגיל ומה לא, לדעת מה התפקיד שלכם ולמי מעבירים את הדאגה.</p>
       <div class="seg" role="group" aria-label="מי אתם">
         <button type="button" id="audP" aria-pressed="true">אני הורה</button>
@@ -282,20 +318,44 @@ footer .wrap{display:grid;gap:.6rem}
 </section>
 
 <section id="worry">
-  <h2>תקין או לבדוק?</h2>
-  <p>הדאגה שלכם טבעית. רוב השינויים באכילה של ילדים ומתבגרים תקינים: הגוף גדל, התיאבון משתנה והטעם מתפתח. נסו לנחש על כל מצב אם הוא נשמע תקין או מצדיק בדיקה. אין כאן ציון, רק תרגול בהבחנה.</p>
-  <div class="game" id="game" aria-live="polite"></div>
+  <h2>מתי לחשוש ומתי לא</h2>
+  <p>הדאגה שלכם טבעית, ועצם זה ששמתם לב חשוב. רוב השינויים באכילה של ילדים ומתבגרים תקינים: הגוף גדל, התיאבון משתנה והטעם מתפתח. מה שמבדיל בין שלב רגיל לבין סיבה לבדוק הוא בדרך כלל כמה זמן זה נמשך, כמה זה נוקשה ומה המחיר.</p>
+  <div class="p-only cmp" role="table" aria-label="השוואה בין התנהגות רגילה לבין סיבה לבדוק">
+    <div class="cmp-h" role="row"><span role="columnheader">בדרך כלל תקין</span><span role="columnheader">סיבה לבדוק</span></div>
+    <div class="cmp-r" role="row"><span role="cell">בררן באוכל, אבל גדל ומתפתח כרגיל</span><span role="cell">בררנות שמביאה לירידה במשקל או לעצירה בגדילה</span></div>
+    <div class="cmp-r" role="row"><span role="cell">רוצה לאכול בריא יותר</span><span role="cell">רשימה הולכת ומתארכת של מאכלים "אסורים", וחרדה כשאין מאכל "בטוח"</span></div>
+    <div class="cmp-r" role="row"><span role="cell">מתאמן הרבה ונהנה מזה</span><span role="cell">מתאמן גם כשהוא חולה או פצוע, ונלחץ כשהוא מפספס אימון</span></div>
+    <div class="cmp-r" role="row"><span role="cell">לא אוהב את המראה שלו ביום מסוים</span><span role="cell">עיסוק יומיומי בגוף, ונשקל שוב ושוב</span></div>
+    <div class="cmp-r" role="row"><span role="cell">מדלג על ארוחה כי לא היה רעב</span><span role="cell">מדלג על ארוחות באופן קבוע, עם תירוצים</span></div>
+    <div class="cmp-r" role="row"><span role="cell">אוכל הרבה בתקופת גדילה או בחגים</span><span role="cell">אוכל כמויות גדולות בסתר ומרגיש אשמה אחר כך</span></div>
+    <div class="cmp-r" role="row"><span role="cell">משקל משתנה בהדרגה בגיל ההתבגרות</span><span role="cell">שינוי חד ומהיר במשקל, או סטייה מעקומת הגדילה שלו</span></div>
+  </div>
+  <div class="e-only stack-sm">
+    <p>לאנשי חינוך: נסו לנחש על כל מצב אם הוא נשמע תקין או מצדיק בדיקה. אין כאן ציון, רק תרגול בהבחנה.</p>
+    <div class="game" id="game" aria-live="polite"></div>
+  </div>
 </section>
 
 <section id="three">
   <h2>שלוש שאלות שעוזרות להחליט</h2>
-  <p>חשבו על מה שמדאיג אתכם עכשיו, וענו על שלוש שאלות קצרות.</p>
-  <div class="wiz" id="wiz" aria-live="polite"></div>
+  <div class="p-only stack-sm">
+    <ol class="q3">
+      <li><strong>האם זה נמשך?</strong> כמה שבועות, ולא רק כמה ימים.</li>
+      <li><strong>האם זה נוקשה?</strong> הילד נלחץ או כועס כשמשהו משתבש בסדר האכילה או האימונים.</li>
+      <li><strong>האם יש לזה מחיר?</strong> פגיעה בבריאות, בגדילה, בקשר עם חברים או בלימודים.</li>
+    </ol>
+    <p>אם התשובה לאחת השאלות היא כן, כדאי לפנות לרופא הילדים או לרופא המשפחה. כשיש ספק, בודקים: ביקור אצל רופא לא מזיק, וגם תשובה מרגיעה היא תוצאה טובה.</p>
+    <div class="rule"><strong>תמיד סיבה לבדוק:</strong> הקאה אחרי אוכל, או שימוש במשלשלים כדי לרדת במשקל, גם אם זה קרה רק כמה פעמים.</div>
+  </div>
+  <div class="e-only stack-sm">
+    <p>חשבו על התלמיד שמדאיג אתכם, וענו על שלוש שאלות קצרות.</p>
+    <div class="wiz" id="wiz" aria-live="polite"></div>
+  </div>
 </section>
 
 <section id="signs">
   <h2>סימני אזהרה</h2>
-  <p>סימן אחד לבד לא אומר הרבה. מה שחשוב הוא <strong>שינוי</strong> לעומת מה שהיה, ו<strong>הצטברות</strong> של כמה סימנים לאורך זמן. סמנו מה שראיתם, ובסוף אפשר ליצור סיכום להביא לרופא.</p>
+  <p>סימן אחד לבד לא אומר הרבה. מה שחשוב הוא <strong>שינוי</strong> לעומת מה שהיה, ו<strong>הצטברות</strong> של כמה סימנים לאורך זמן. סמנו מה שראיתם. הסימונים ייכנסו למכתב ההפניה שבפרק הבא.</p>
   <div class="groups" id="groups"></div>
   <div class="summary">
     <div class="row">
@@ -313,15 +373,49 @@ footer .wrap{display:grid;gap:.6rem}
       </select>
     </div>
     <div class="row">
-      <button type="button" class="btn solid" id="makeSum">יצירת סיכום לרופא</button>
+      <a class="btn solid" href="#refer" style="text-decoration:none">להמשך: פנייה לפסיכולוג</a>
       <button type="button" class="btn" id="clearSigns">ניקוי</button>
     </div>
-    <div id="sumBox" hidden>
-      <label for="sumText" class="small muted">הסיכום שלכם. אפשר לערוך, להעתיק ולהביא לפגישה.</label>
-      <textarea id="sumText"></textarea>
-      <div class="row"><button type="button" class="btn" id="copySum">העתקה</button></div>
-    </div>
     <p class="small muted">זה לא כלי אבחון. הרשימה רק עוזרת לסדר את מה שראיתם.</p>
+  </div>
+</section>
+
+<section id="refer">
+  <h2>פנייה לפסיכולוג</h2>
+  <p>אם אתם רוצים להתייעץ, אפשר לשלוח מכאן פנייה. הסימנים שסימנתם ודברים שתספרו במילים שלכם יסודרו במכתב הפניה, והוא יישלח לפסיכולוג שמפעיל את הדף. הפסיכולוג יחזור אליכם.</p>
+  <div class="notice"><strong>הפנייה לא נבדקת מיד.</strong> במצב דחוף פנו למד"א 101, או לער"ן 1201 לעזרה נפשית.</div>
+  <form name="referral" id="referral" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="refer-form" novalidate>
+    <input type="hidden" name="form-name" value="referral">
+    <p class="hp" aria-hidden="true"><label>לא למלא: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="fields">
+      <div class="field"><label for="fName">השם שלכם</label><input id="fName" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="fContact">טלפון או דוא"ל לחזרה</label><input id="fContact" name="contact" autocomplete="tel" required></div>
+      <div class="field"><label for="fRel">הקשר שלכם לילד</label>
+        <select id="fRel" name="relation"><option>הורה</option><option>אפוטרופוס</option><option>איש חינוך</option><option>אחר</option></select></div>
+      <div class="field"><label for="fAge">גיל הילד</label><input id="fAge" name="child_age" inputmode="numeric" maxlength="3" required></div>
+    </div>
+    <div class="field">
+      <label for="fStory">ספרו במילים שלכם מה קורה</label>
+      <p class="small muted">מה ראיתם, ממתי, מה כבר ניסיתם. אין צורך לכתוב את שם הילד.</p>
+      <textarea id="fStory" name="story" rows="7"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="mic" hidden><span class="mic-dot" aria-hidden="true"></span><span id="micLabel">הקלטה בדיבור</span></button>
+        <span class="small muted" id="micNote" aria-live="polite"></span>
+      </div>
+    </div>
+    <input type="hidden" name="duration" id="fDuration">
+    <input type="hidden" name="signs" id="fSigns">
+    <input type="hidden" name="letter" id="fLetter">
+    <label class="consent"><input type="checkbox" id="fConsent" name="consent" value="מסכים/ה" required> אני מסכים/ה שהמידע בטופס יישלח בדוא"ל לפסיכולוג שמפעיל את הדף, ויעבור דרך שירות האחסון Netlify, כדי שיחזרו אליי. המידע ישמש רק לשם כך.</label>
+    <p class="small" id="formMsg" role="alert"></p>
+    <div class="row">
+      <button type="button" class="btn" id="preview">הצגת המכתב</button>
+      <button type="submit" class="btn solid" id="send">שליחת הפנייה</button>
+    </div>
+  </form>
+  <div id="letterBox" class="letter" hidden>
+    <div class="row" style="justify-content:space-between"><h3 id="letterTitle">מכתב ההפניה</h3><button type="button" class="copy" id="copyLetter">העתקה</button></div>
+    <pre id="letterText"></pre>
   </div>
 </section>
 
@@ -534,19 +628,77 @@ footer .wrap{display:grid;gap:.6rem}
     $('#countText').textContent=n===0?'סימנים מסומנים. סמנו את מה שראיתם בשבועות האחרונים.':n<3?'סימנים מסומנים. עברו על שלוש השאלות: האם זה נמשך, נוקשה, ויש לזה מחיר?':'סימנים מסומנים. זו הצטברות שמצדיקה בדיקה אצל רופא, במיוחד אם היא נמשכת כמה שבועות.';
   }
   boxes.forEach(function(b){b.onchange=tally});tally();
-  $('#clearSigns').onclick=function(){boxes.forEach(function(b){b.checked=false});$('#since').value='';$('#sumBox').hidden=true;tally()};
-  $('#makeSum').onclick=function(){
-    var lines=['סיכום לפגישה עם הרופא','',];
+  $('#clearSigns').onclick=function(){boxes.forEach(function(b){b.checked=false});$('#since').value='';tally()};
+
+  /* referral letter */
+  var form=$('#referral'),msg=$('#formMsg');
+  function checkedSigns(){
+    var out=[];
     groups.forEach(function(g,gk){
       var c=boxes.filter(function(b){return b.checked&&b.getAttribute('data-g')==gk}).map(function(b){return '- '+b.parentNode.textContent.trim()});
-      if(c.length){lines.push(g.h+':');lines=lines.concat(c);lines.push('')}
+      if(c.length){out.push(g.h+':');out=out.concat(c)}
     });
-    if(lines.length===2)lines.push('לא סומנו סימנים. אפשר לכתוב כאן במילים שלכם מה מדאיג אתכם.','');
-    var s=$('#since').value;lines.push('כמה זמן זה נמשך: '+(s||'לא בטוח'));
-    lines.push('','מה עוד חשוב לי לספר לרופא:','');
-    $('#sumText').value=lines.join('\n');$('#sumBox').hidden=false;$('#sumText').focus();
+    return out.join('\n');
+  }
+  function buildLetter(){
+    var v=function(id){return ($(id).value||'').trim()};
+    var signs=checkedSigns(),dur=$('#since').value||'לא צוין',story=v('#fStory');
+    var L=['מכתב הפניה: חשש להפרעת אכילה','תאריך: '+new Date().toLocaleDateString('he-IL'),'',
+      'פרטי הפונה','שם: '+(v('#fName')||'לא צוין'),'קשר לילד: '+v('#fRel'),'לחזרה: '+(v('#fContact')||'לא צוין'),'',
+      'פרטי הילד','גיל: '+(v('#fAge')||'לא צוין'),'',
+      'סימנים שדווחו ברשימת הסימון',signs||'לא סומנו סימנים.','משך: '+dur,'',
+      'דברי הפונה, כפי שנמסרו',story||'לא נכתב תיאור חופשי.','',
+      'הערה: המכתב נוצר מדיווח של הפונה באתר "לשים לב בזמן". הוא אינו אבחנה.'];
+    $('#fSigns').value=signs;$('#fDuration').value=dur;
+    var text=L.join('\n');$('#fLetter').value=text;return text;
+  }
+  function showLetter(title){
+    $('#letterText').textContent=buildLetter();$('#letterTitle').textContent=title||'מכתב ההפניה';
+    var box=$('#letterBox');box.hidden=false;anim(box,'unfold');
+  }
+  $('#preview').onclick=function(){showLetter();$('#letterBox').scrollIntoView({block:'nearest'})};
+  $('#copyLetter').onclick=function(){copyText($('#letterText').textContent,this,$('#letterText'))};
+  function validate(){
+    if(!$('#fName').value.trim())return 'נא למלא את השם שלכם.';
+    if(!$('#fContact').value.trim())return 'נא למלא טלפון או דוא"ל, כדי שיוכלו לחזור אליכם.';
+    if(!$('#fAge').value.trim())return 'נא למלא את גיל הילד.';
+    if(!checkedSigns()&&!$('#fStory').value.trim())return 'נא לסמן סימנים ברשימה או לספר במילים שלכם מה קורה.';
+    if(!$('#fConsent').checked)return 'כדי לשלוח, צריך לסמן את תיבת ההסכמה.';
+    return '';
+  }
+  var canSend=/netlify\.app$/.test(location.hostname);
+  form.onsubmit=function(e){
+    e.preventDefault();
+    var err=validate();msg.className='small err';msg.textContent=err;if(err)return;
+    buildLetter();
+    if(!canSend){msg.className='small';msg.textContent='בגרסה הזו של הדף אי אפשר לשלוח. העתיקו את המכתב ושלחו אותו בעצמכם, או פתחו את הדף בקישור הציבורי.';showLetter();return}
+    var btn=$('#send');btn.disabled=true;btn.textContent='שולח…';
+    var body=new URLSearchParams(new FormData(form)).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body}).then(function(r){
+      if(!r.ok)throw 0;
+      msg.className='small ok';msg.textContent='הפנייה נשלחה. הפסיכולוג יחזור אליכם בהקדם. אם המצב מחמיר, אל תחכו: 101 או 1201.';
+      showLetter('עותק של המכתב שנשלח');btn.textContent='נשלח';
+    }).catch(function(){
+      msg.className='small err';msg.textContent='השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב, או העתיקו את המכתב ושלחו אותו בעצמכם.';
+      btn.disabled=false;btn.textContent='שליחת הפנייה';showLetter();
+    });
   };
-  $('#copySum').onclick=function(){copyText($('#sumText').value,this,$('#sumText'))};
+
+  /* dictation */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic'),note=$('#micNote'),story=$('#fStory');
+  if(SR){
+    mic.hidden=false;var rec=null,base='',on=false;
+    mic.onclick=function(){
+      if(on){rec.stop();return}
+      try{rec=new SR()}catch(e){note.textContent='ההקלטה לא זמינה בדפדפן הזה. אפשר להקליד.';return}
+      rec.lang='he-IL';rec.continuous=true;rec.interimResults=true;
+      base=story.value?story.value.replace(/\s*$/,' '):'';
+      rec.onresult=function(ev){var fin='',tmp='';for(var i=ev.resultIndex;i<ev.results.length;i++){var t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t;else tmp+=t}if(fin){base+=fin.trim()+' '}story.value=base+tmp};
+      rec.onerror=function(ev){note.textContent=(ev.error==='not-allowed'||ev.error==='service-not-allowed')?'אין גישה למיקרופון. אפשר להקליד במקום.':'ההקלטה נעצרה. אפשר לנסות שוב או להקליד.'};
+      rec.onend=function(){on=false;mic.classList.remove('rec');$('#micLabel').textContent='הקלטה בדיבור';if(note.textContent.indexOf('מקשיב')===0)note.textContent='אפשר לתקן את הטקסט לפני השליחה.'};
+      try{rec.start();on=true;mic.classList.add('rec');$('#micLabel').textContent='עצירת ההקלטה';note.textContent='מקשיב… דברו בקצב רגיל.'}catch(e){note.textContent='ההקלטה לא זמינה כאן. אפשר להקליד.'}
+    };
+  }else{note.textContent='אפשר להקליד. בדפדפן Chrome אפשר גם להקליט בדיבור.'}
 
   /* reveal on scroll: sections below the fold slide in once; never stays hidden */
   var secs=[].slice.call(document.querySelectorAll('main section'));
