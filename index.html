@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="דף מידע אינטראקטיבי להורים ולאנשי חינוך על הפרעות אכילה: מתי לחשוש, סימני אזהרה, איך מדברים ולאן פונים בישראל.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>לשים לב בזמן</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column threaded by a growth-curve line down the start edge; hero pairs the thesis with a drawn growth chart; emergency is the only loud block */
+:root{
+  --bg:#EEF3F1; --surface:#FFFFFF; --ink:#17343A; --muted:#536E73; --line:#D1DEDA;
+  --accent:#2A7A6B; --accent-soft:#DCEDE8; --amber:#A85C0C; --amber-soft:#FAEBD7;
+  --alert:#B02A20; --alert-soft:#FBE7E4;
+  --f-display:"Fredoka","Segoe UI",Arial,sans-serif;
+  --f-body:"Assistant","Segoe UI",Arial,sans-serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1A1C; --surface:#172629; --ink:#E2EDEB; --muted:#9AB2B2; --line:#29403F;
+  --accent:#6FCAB5; --accent-soft:#19332F; --amber:#F0B062; --amber-soft:#33281A;
+  --alert:#FF8B80; --alert-soft:#3A1D1B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1A1C; --surface:#172629; --ink:#E2EDEB; --muted:#9AB2B2; --line:#29403F;
+  --accent:#6FCAB5; --accent-soft:#19332F; --amber:#F0B062; --amber-soft:#33281A;
+  --alert:#FF8B80; --alert-soft:#3A1D1B; color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.1rem;line-height:1.7}
+#app{direction:rtl}
+.wrap{max-width:47rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.muted{color:var(--muted)}
+.small{font-size:.95rem}
+.aud-edu .p-only{display:none}
+.e-only{display:none}
+.aud-edu .e-only{display:inline}
+.aud-edu div.e-only,.aud-edu p.e-only{display:block}
+.aud-edu li.e-only{display:list-item}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:.6rem;padding-block:.5rem}
+.bar .name{font-family:var(--f-display);font-weight:600;font-size:1.05rem;margin-inline-end:auto;white-space:nowrap}
+.bar select{font:inherit;font-size:.95rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;max-width:11rem}
+.sos{background:var(--alert);color:var(--surface);border:0;border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.95rem;text-decoration:none;white-space:nowrap}
+
+/* hero */
+.hero{padding-block:2.8rem 2.2rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.hero-text{display:grid;gap:1rem;min-width:0}
+.lead{font-size:1.25rem}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;border-radius:999px;padding:.4rem 1rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.chart{background:var(--surface);border-radius:var(--r);padding:1rem 1rem .8rem;min-width:0}
+.chart svg{display:block;width:100%;height:auto;direction:ltr}
+.chart figcaption{font-size:.95rem;color:var(--muted);margin-top:.4rem}
+.pct{fill:none;stroke:var(--line);stroke-width:2}
+.pct50{stroke:var(--muted);stroke-dasharray:6 6;opacity:.6}
+.kid{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.kid-off{fill:none;stroke:var(--amber);stroke-width:4;stroke-linecap:round}
+.chart text{fill:var(--muted);font-family:var(--f-body);font-size:22px}
+.dot-end{fill:var(--amber)}
+@media (prefers-reduced-motion:no-preference){
+  .kid,.kid-off{stroke-dasharray:600;animation:draw 1.6s ease-out both}
+  .kid-off{animation-delay:1.3s}
+  .dot-end{animation:pop .4s 2.6s ease-out both}
+  @keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+  @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+}
+.dot-end{transform-box:fill-box;transform-origin:center}
+
+/* thread */
+.thread{position:relative;padding-inline-start:2rem}
+.thread::before{content:"";position:absolute;inset-block:0;inset-inline-start:.45rem;width:3px;background:var(--line);border-radius:3px}
+.thread .fill{position:absolute;top:0;inset-inline-start:.45rem;width:3px;height:var(--p,0%);background:var(--accent);border-radius:3px}
+@media (max-width:560px){.thread{padding-inline-start:1.4rem}.thread::before,.thread .fill{inset-inline-start:.2rem}}
+main section{padding-block:2.4rem;scroll-margin-top:4rem;display:grid;gap:1rem}
+main section > h2{position:relative}
+main section > h2::before{content:"";position:absolute;inset-inline-start:-2rem;top:.45em;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transform:translateX(50%)}
+@media (max-width:560px){main section > h2::before{inset-inline-start:-1.4rem;width:13px;height:13px}}
+
+/* type tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.35rem .95rem;font-weight:600}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.panel{background:var(--surface);border-radius:var(--r);padding:1.2rem 1.3rem;display:grid;gap:.4rem}
+.panel .en{direction:ltr;text-align:right;font-size:.9rem;color:var(--muted)}
+
+/* game */
+.game{background:var(--surface);border-radius:var(--r);padding:1.4rem 1.3rem;display:grid;gap:1rem}
+.meter{display:flex;gap:5px}
+.meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.meter i.ok{background:var(--accent)}
+.meter i.miss{background:var(--amber)}
+.meter i.now{background:var(--muted)}
+.scene{font-size:1.25rem;line-height:1.6;min-height:4.8em}
+.choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.5rem 1.2rem;font-weight:700}
+.btn.solid{background:var(--accent);color:var(--surface)}
+.btn.warm{border-color:var(--amber);color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:default}
+.verdict{border-radius:14px;padding:.9rem 1rem;display:grid;gap:.3rem}
+.verdict.good{background:var(--accent-soft)}
+.verdict.check{background:var(--amber-soft)}
+.verdict b{font-family:var(--f-display);font-weight:600}
+.step-count{font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* wizard */
+.wiz{background:var(--accent-soft);border-radius:var(--r);padding:1.4rem 1.3rem;display:grid;gap:1rem}
+.wiz .q{font-family:var(--f-display);font-weight:600;font-size:1.35rem}
+.result{display:grid;gap:.5rem}
+.rule{background:var(--amber-soft);border-radius:14px;padding:.9rem 1rem}
+
+/* checklist */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:1.4rem}
+.group{min-width:0}
+.group h3{margin-bottom:.4rem;color:var(--accent)}
+.group label{display:flex;gap:.55rem;align-items:flex-start;padding:.3rem 0;font-size:1rem;line-height:1.45;cursor:pointer}
+.group input{margin-top:.22rem;width:1.15rem;height:1.15rem;accent-color:var(--accent);flex:none}
+.summary{background:var(--surface);border-radius:var(--r);padding:1.2rem 1.3rem;display:grid;gap:.8rem}
+.summary .row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+.big{font-family:var(--f-display);font-weight:600;font-size:2.4rem;line-height:1;color:var(--amber);font-variant-numeric:tabular-nums}
+.summary select{font:inherit;font-size:1rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.35rem .6rem}
+textarea{font:inherit;font-size:1rem;width:100%;min-height:9rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.8rem;resize:vertical;direction:rtl}
+
+/* emergency */
+.emergency{background:var(--alert-soft);border:2px solid var(--alert);border-radius:var(--r);padding:1.4rem 1.3rem;display:grid;gap:.9rem}
+.emergency h2{color:var(--alert)}
+.emergency h2::before{border-color:var(--alert)!important}
+.emergency ul{margin:0;padding-inline-start:1.2rem;display:grid;gap:.25rem}
+.calls{display:flex;flex-wrap:wrap;gap:.7rem}
+.call{display:flex;align-items:center;gap:.7rem;background:var(--surface);border-radius:14px;padding:.55rem .9rem}
+.num{font-family:var(--f-display);font-weight:600;font-size:1.6rem;font-variant-numeric:tabular-nums;user-select:all;direction:ltr}
+.call small{display:block;font-size:.85rem;color:var(--muted);line-height:1.3}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.9rem}
+.flip{display:grid;border:0;padding:0;background:none;text-align:right;perspective:900px}
+.face{grid-area:1/1;border-radius:var(--r);padding:1.1rem 1.15rem;display:grid;gap:.4rem;align-content:start;backface-visibility:hidden;transition:transform .5s ease}
+.front{background:var(--surface);border:1px solid var(--line)}
+.back{background:var(--accent-soft);transform:rotateY(180deg)}
+.flip.on .front{transform:rotateY(-180deg)}
+.flip.on .back{transform:rotateY(0)}
+.face .lbl{font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.front .lbl{color:var(--amber)}
+.back .lbl{color:var(--accent)}
+.face q{font-family:var(--f-display);font-weight:500;font-size:1.15rem;line-height:1.4;quotes:"״" "״"}
+.face .hint{font-size:.85rem;color:var(--muted);margin-top:auto}
+@media (prefers-reduced-motion:reduce){.face{transition:none}}
+.tips{margin:0;padding-inline-start:1.2rem;display:grid;gap:.4rem}
+
+/* steps */
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:.9rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem}
+.steps li::before{content:counter(s);font-family:var(--f-display);font-weight:600;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+
+/* myths */
+.myths{display:grid;gap:.8rem}
+.myth{background:var(--surface);border-radius:var(--r);padding:1rem 1.15rem;display:grid;gap:.6rem}
+.myth .st{font-family:var(--f-display);font-weight:500;font-size:1.15rem}
+.myth .choices .btn{padding:.3rem 1rem;font-size:.95rem}
+.myth .ans{font-size:1rem}
+.myth .ans b{color:var(--accent)}
+
+/* resources */
+.res{display:grid}
+.r{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;padding-block:1rem;border-top:1px solid var(--line)}
+.r:first-child{border-top:0}
+.r p{grid-column:1/-1;font-size:1rem;color:var(--muted)}
+.copy{background:var(--accent-soft);color:var(--accent);border:0;border-radius:999px;padding:.25rem .85rem;font-size:.9rem;font-weight:700}
+.numrow{display:flex;gap:.6rem;align-items:center}
+
+footer{padding-block:2rem 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:.6rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<div id="app" lang="he" dir="rtl">
+
+<div class="bar">
+  <div class="wrap">
+    <span class="name">לשים לב בזמן</span>
+    <label for="jump" class="small muted" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">מעבר לפרק</label>
+    <select id="jump">
+      <option value="">מעבר לפרק…</option>
+      <option value="types">סוגי ההפרעות</option>
+      <option value="worry">תקין או לבדוק?</option>
+      <option value="three">שלוש שאלות</option>
+      <option value="signs">סימני אזהרה</option>
+      <option value="talk">איך מדברים</option>
+      <option value="school">לאנשי חינוך</option>
+      <option value="myths">נכון או לא?</option>
+      <option value="help">לאן פונים</option>
+    </select>
+    <a class="sos" href="#urgent">חירום</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="muted small" style="font-weight:600">מידע על הפרעות אכילה</span>
+      <h1>לשים לב בזמן</h1>
+      <p class="lead p-only">דואגים לילד שלכם? כאן תוכלו להבין מה רגיל ומה לא, להתאמן על השיחה ולדעת לאן פונים.</p>
+      <p class="lead e-only">דואגים לתלמיד? כאן תוכלו להבין מה רגיל ומה לא, לדעת מה התפקיד שלכם ולמי מעבירים את הדאגה.</p>
+      <div class="seg" role="group" aria-label="מי אתם">
+        <button type="button" id="audP" aria-pressed="true">אני הורה</button>
+        <button type="button" id="audE" aria-pressed="false">אני איש חינוך</button>
+      </div>
+      <p class="small muted">הפרעת אכילה היא מחלה, לא בחירה. ככל שפונים מוקדם יותר, הסיכוי להחלים גבוה יותר.</p>
+    </div>
+    <figure class="chart" style="margin:0">
+      <svg viewBox="0 0 600 300" role="img" aria-label="עקומת גדילה: קו המשקל של ילד הולך לאורך אחוזון 50 ואז יורד ומתרחק ממנו, וחוצה את קווי האחוזונים כלפי מטה">
+        <path class="pct" d="M40,200 C200,150 400,80 560,40"/>
+        <path class="pct pct50" d="M40,235 C200,190 400,130 560,95"/>
+        <path class="pct" d="M40,265 C200,230 400,180 560,150"/>
+        <text x="566" y="45">97</text>
+        <text x="566" y="100">50</text>
+        <text x="566" y="155">3</text>
+        <path class="kid" d="M40,235 C150,205 290,165 370,143"/>
+        <path class="kid-off" d="M370,143 C420,140 460,175 515,205"/>
+        <circle class="dot-end" cx="515" cy="205" r="8"/>
+        <text x="40" y="294">גיל →</text>
+      </svg>
+      <figcaption>כשהמשקל בעקומת הגדילה יורד וחוצה קווי אחוזון, זה אחד הסימנים שרופא הילדים בודק.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="thread" id="thread"><span class="fill" aria-hidden="true"></span>
+
+<section id="types">
+  <h2>מהן הפרעות אכילה</h2>
+  <p>במחלות האלה היחס לאוכל, למשקל ולגוף משתבש עד שהוא פוגע בבריאות ובחיים. הן מופיעות אצל בנות ובנים, בכל גיל ובכל משקל, ולרוב מתחילות בגיל ההתבגרות. בחרו סוג:</p>
+  <div class="tabs" role="tablist" aria-label="סוגי הפרעות אכילה" id="typeTabs"></div>
+  <div class="panel" role="tabpanel" id="typePanel" aria-live="polite"></div>
+  <p class="small muted">יש גם הפרעות שלא מתאימות בדיוק לאף הגדרה. הן מסוכנות באותה מידה ומצדיקות טיפול באותה מידה.</p>
+</section>
+
+<section id="worry">
+  <h2>תקין או לבדוק?</h2>
+  <p>הדאגה שלכם טבעית. רוב השינויים באכילה של ילדים ומתבגרים תקינים: הגוף גדל, התיאבון משתנה והטעם מתפתח. נסו לנחש על כל מצב אם הוא נשמע תקין או מצדיק בדיקה. אין כאן ציון, רק תרגול בהבחנה.</p>
+  <div class="game" id="game" aria-live="polite"></div>
+</section>
+
+<section id="three">
+  <h2>שלוש שאלות שעוזרות להחליט</h2>
+  <p>חשבו על מה שמדאיג אתכם עכשיו, וענו על שלוש שאלות קצרות.</p>
+  <div class="wiz" id="wiz" aria-live="polite"></div>
+</section>
+
+<section id="signs">
+  <h2>סימני אזהרה</h2>
+  <p>סימן אחד לבד לא אומר הרבה. מה שחשוב הוא <strong>שינוי</strong> לעומת מה שהיה, ו<strong>הצטברות</strong> של כמה סימנים לאורך זמן. סמנו מה שראיתם, ובסוף אפשר ליצור סיכום להביא לרופא.</p>
+  <div class="groups" id="groups"></div>
+  <div class="summary">
+    <div class="row">
+      <span class="big" id="count">0</span>
+      <span id="countText" style="flex:1 1 14rem">סימנים מסומנים</span>
+    </div>
+    <div class="row">
+      <label for="since">כמה זמן זה נמשך?</label>
+      <select id="since">
+        <option value="">לא בטוח</option>
+        <option>פחות משבועיים</option>
+        <option>כמה שבועות</option>
+        <option>כמה חודשים</option>
+        <option>יותר מחצי שנה</option>
+      </select>
+    </div>
+    <div class="row">
+      <button type="button" class="btn solid" id="makeSum">יצירת סיכום לרופא</button>
+      <button type="button" class="btn" id="clearSigns">ניקוי</button>
+    </div>
+    <div id="sumBox" hidden>
+      <label for="sumText" class="small muted">הסיכום שלכם. אפשר לערוך, להעתיק ולהביא לפגישה.</label>
+      <textarea id="sumText"></textarea>
+      <div class="row"><button type="button" class="btn" id="copySum">העתקה</button></div>
+    </div>
+    <p class="small muted">זה לא כלי אבחון. הרשימה רק עוזרת לסדר את מה שראיתם.</p>
+  </div>
+</section>
+
+<section id="urgent">
+  <div class="emergency">
+    <h2>מתי פונים מיד למיון</h2>
+    <p>הפרעות אכילה הן בין המחלות הנפשיות המסוכנות ביותר מבחינה גופנית. אל תחכו לתור אם מופיע אחד מאלה:</p>
+    <ul>
+      <li>התעלפות, סחרחורת קשה או בלבול</li>
+      <li>דופק איטי מאוד או לא סדיר, כאבים בחזה</li>
+      <li>הקאות חוזרות, או דם בהקאה</li>
+      <li>סירוב לשתות, או סירוב מוחלט לאכול</li>
+      <li>דיבור או מחשבות על פגיעה עצמית או על מוות</li>
+    </ul>
+    <div class="calls">
+      <div class="call"><span class="num">101</span><span>מד"א<small>מצב חירום רפואי</small></span></div>
+      <div class="call"><span class="num">1201</span><span>ער"ן<small>עזרה נפשית, בכל שעות היממה</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="talk">
+  <h2>איך פותחים שיחה</h2>
+  <p class="p-only">אין שיחה מושלמת. מה שחשוב הוא שהילד ירגיש שאתם דואגים ולא כועסים. בחרו זמן שקט, לא בזמן ארוחה ולא בזמן ויכוח. לחצו על כל כרטיס כדי לראות ניסוח שעובד טוב יותר.</p>
+  <p class="e-only">גם כאיש חינוך אפשר לפתוח בשיחה קצרה ועדינה, בזמן שקט ולא מול הכיתה. המטרה היא להראות לתלמיד שאכפת לכם, לא לחקור. לחצו על כל כרטיס כדי לראות ניסוח שעובד טוב יותר.</p>
+  <div class="flips" id="flips"></div>
+  <ul class="tips">
+    <li>תארו התנהגות מסוימת שראיתם, ודברו על הרגשות שלכם.</li>
+    <li>הקשיבו יותר משאתם מדברים, והיו מוכנים להכחשה או לכעס.</li>
+    <li class="p-only">אל תחכו שהילד יודה שיש בעיה. ההחלטה לפנות לרופא היא שלכם, כמו בכל בעיה רפואית.</li>
+    <li class="e-only">אחרי השיחה, העבירו את הדאגה ליועצת. אתם לא אמורים להתמודד עם זה לבד.</li>
+  </ul>
+</section>
+
+<section id="school">
+  <h2>לאנשי חינוך</h2>
+  <p>מורים, מחנכים ומאמנים רואים את הילד שעות רבות ביום, ולפעמים הם הראשונים ששמים לב. התפקיד הוא לשים לב ולהעביר הלאה, לא לאבחן.</p>
+  <ol class="steps">
+    <li><div><strong>תעדו בקצרה מה ראיתם.</strong> תאריך ותיאור עובדתי: "לא אכל בהפסקה שלושה ימים השבוע", "התעלפה בשיעור ספורט".</div></li>
+    <li><div><strong>פנו ליועצת בית הספר ולאחות.</strong> הם יחליטו יחד איך לפנות להורים ומי יעשה זאת.</div></li>
+    <li><div><strong>פנו להורים ברגישות.</strong> הציגו את מה שראיתם ואת הדאגה, בלי מילים כמו "אנורקסיה", והמליצו על בדיקה אצל רופא.</div></li>
+    <li><div><strong>שמרו על פרטיות התלמיד.</strong> לא מדברים על זה מול הכיתה או עם אנשי צוות שלא צריכים לדעת.</div></li>
+  </ol>
+  <p class="small muted">במצב דחוף, כמו התעלפות או דיבור על פגיעה עצמית, פועלים מיד לפי נוהלי בית הספר. בכיתה עדיף להימנע משקילה, מתרגילי ספירת קלוריות ומהערות על גוף.</p>
+</section>
+
+<section id="myths">
+  <h2>נכון או לא?</h2>
+  <p>כמה דברים שאנשים בטוחים בהם. מה דעתכם?</p>
+  <div class="myths" id="mythList"></div>
+</section>
+
+<section id="help">
+  <h2>לאן פונים בישראל</h2>
+  <p>הצעד הראשון כמעט תמיד הוא רופא. גם אם לא בטוחים, עדיף לבדוק.</p>
+  <div class="res">
+    <div class="r"><h3>רופא הילדים או רופא המשפחה</h3>
+      <p>הכתובת הראשונה. הרופא יבדוק דופק, לחץ דם, משקל ועקומת גדילה, יפנה לבדיקות דם ולהמשך טיפול. אמרו במפורש שאתם חוששים מהפרעת אכילה.</p></div>
+    <div class="r"><h3>קופת החולים</h3>
+      <p>לקופות יש מרפאות להפרעות אכילה ולבריאות הנפש של ילדים ונוער. בקשו הפניה מהרופא, או שאלו במוקד הקופה על מרפאה באזורכם.</p></div>
+    <div class="r"><h3>יועצת בית הספר</h3>
+      <p>יכולה לעזור בתמונה מבית הספר, לחבר לשירות הפסיכולוגי החינוכי (שפ"ח) וללוות את התלמיד בזמן הטיפול.</p></div>
+    <div class="r"><h3>ער"ן, עזרה ראשונה נפשית</h3><span class="num" data-copy="1201">1201</span>
+      <p>שיחה אנונימית בטלפון בכל שעות היממה, וגם צ'אט באתר <a href="https://www.eran.org.il" target="_blank" rel="noopener">eran.org.il</a>. מתאים גם להורים שצריכים לדבר עם מישהו.</p></div>
+    <div class="r"><h3>סה"ר, סיוע והקשבה ברשת</h3>
+      <p>תמיכה רגשית אנונימית בכתב, בצ'אט ובוואטסאפ, דרך <a href="https://sahar.org.il" target="_blank" rel="noopener">sahar.org.il</a>. מתאים לבני נוער שקל להם יותר לכתוב מלדבר.</p></div>
+    <div class="r"><h3>מד"א</h3><span class="num" data-copy="101">101</span>
+      <p>בכל מצב חירום רפואי, ובמיוחד במצבים שברשימת "מתי פונים מיד למיון".</p></div>
+    <div class="r"><h3>כל זכות</h3>
+      <p>זכויות, מסגרות טיפול ואשפוז וגמלאות אפשריות: <a href="https://www.kolzchut.org.il/he/הפרעות_אכילה_(אנורקסיה,_בולימיה,_אכילה_כפייתית)" target="_blank" rel="noopener">הדף על הפרעות אכילה באתר כל זכות</a>.</p></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>חשוב לדעת:</strong> הדף מספק מידע כללי ואינו תחליף לאבחון או לייעוץ של רופא או של איש מקצוע בבריאות הנפש. בכל חשש, פנו לרופא.</p>
+    <p>נכתב על ידי Rephael3 כתרגיל למידה. עודכן בדצמבר 2026. כדאי לוודא את פרטי השירותים באתרים שלהם.</p>
+    <p>מותר להשתמש בדף, לשתף ולשנות אותו, בתנאי שנותנים קרדיט, לפי רישיון <a href="https://creativecommons.org/licenses/by/4.0/deed.he" target="_blank" rel="noopener">CC BY 4.0</a>. קוד המקור ב-<a href="https://github.com/Rephael3/lasim-lev-bazman" target="_blank" rel="noopener">GitHub</a>.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var app=$('#app');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function copyText(text,btn,fallbackEl){
+    var done=function(){var t=btn.textContent;btn.textContent='הועתק';setTimeout(function(){btn.textContent=t},1500)};
+    var fb=function(){if(!fallbackEl)return;if(fallbackEl.select){fallbackEl.focus();fallbackEl.select()}else{var r=document.createRange();r.selectNodeContents(fallbackEl);var s=getSelection();s.removeAllRanges();s.addRange(r)}};
+    try{navigator.clipboard.writeText(text).then(done,fb)}catch(e){fb()}
+  }
+
+  /* audience */
+  var school=$('#school'), worry=$('#worry'), talk=$('#talk');
+  function setAud(a){
+    app.classList.toggle('aud-edu',a==='edu');
+    $('#audP').setAttribute('aria-pressed',a!=='edu');
+    $('#audE').setAttribute('aria-pressed',a==='edu');
+    if(a==='edu') worry.parentNode.insertBefore(school,worry);
+    else talk.parentNode.insertBefore(school,talk.nextSibling);
+    store('aud',a);
+  }
+  $('#audP').onclick=function(){setAud('par')};
+  $('#audE').onclick=function(){setAud('edu')};
+  setAud(store('aud')==='edu'?'edu':'par');
+
+  /* jump */
+  $('#jump').onchange=function(){var t=document.getElementById(this.value);if(t)t.scrollIntoView();this.value=''};
+
+  /* thread progress */
+  var thread=$('#thread');
+  function prog(){var r=thread.getBoundingClientRect();var p=Math.min(1,Math.max(0,(innerHeight*0.45-r.top)/r.height));thread.style.setProperty('--p',(p*100).toFixed(1)+'%')}
+  addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+
+  /* types */
+  var types=[
+    {n:'אנורקסיה',en:'Anorexia nervosa',t:'הגבלה חמורה של כמות האוכל, פחד עז מעלייה במשקל ותפיסה מעוותת של הגוף. אצל ילדים ומתבגרים הסימן יכול להיות דווקא הפסקה בעלייה הצפויה במשקל ובגובה, ולא רק ירידה.'},
+    {n:'בולימיה',en:'Bulimia nervosa',t:'אכילה של כמות גדולה בזמן קצר עם תחושת אובדן שליטה, ואחריה ניסיון "לפצות": הקאה, משלשלים, צום או ספורט מופרז. המשקל לרוב תקין, ולכן קשה לזהות אותה מבחוץ.'},
+    {n:'אכילה בולמוסית',en:'Binge eating disorder',t:'התקפים חוזרים של אכילה מרובה עם אובדן שליטה, בלי ניסיונות פיצוי. מלווה לרוב בבושה, באשמה ובאכילה בסתר. זו הפרעת האכילה השכיחה ביותר.'},
+    {n:'ARFID',en:'Avoidant/restrictive food intake disorder',t:'הימנעות או הגבלה באכילה שאינה קשורה למשקל או למראה: פחד להיחנק או להקיא, רגישות חזקה למרקמים ולריחות, או חוסר עניין באוכל. שכיחה יותר בגילים צעירים ועלולה לפגוע בגדילה.'}
+  ];
+  var tabs=$('#typeTabs'),panel=$('#typePanel');
+  types.forEach(function(ty,i){
+    var b=document.createElement('button');b.type='button';b.role='tab';b.id='tab'+i;b.textContent=ty.n;b.setAttribute('aria-controls','typePanel');
+    b.onclick=function(){showType(i)};
+    b.onkeydown=function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){var j=(i+d+types.length)%types.length;showType(j);$('#tab'+j).focus()}};
+    tabs.appendChild(b);
+  });
+  function showType(i){
+    [].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+    panel.setAttribute('aria-labelledby','tab'+i);
+    panel.innerHTML='<h3>'+esc(types[i].n)+'</h3><span class="en">'+esc(types[i].en)+'</span><p>'+esc(types[i].t)+'</p>';
+  }
+  showType(0);
+
+  /* game */
+  var scenes=[
+    {s:'נועה, בת 9, אוכלת כמעט רק פסטה, אורז ועוף. בבדיקות אצל רופאת הילדים היא גדלה יפה לפי עקומת הגדילה.',a:'ok',e:'בררנות באוכל נפוצה מאוד בגיל הזה. כל עוד הגדילה תקינה והאכילה לא מלווה בפחד או במצוקה, זה לרוב שלב.'},
+    {s:'איתי, בן 15, החליט לאכול בריא. בחודשים האחרונים רשימת המאכלים ה"אסורים" שלו הולכת ומתארכת, והוא מתעצבן מאוד כשאין בבית משהו "בטוח".',a:'check',e:'רצון לאכול בריא הוא דבר טוב. כשהרשימה רק מתארכת ומלווה בחרדה ובנוקשות, זו סיבה לבדוק.'},
+    {s:'מאיה, בת 14, אמרה הבוקר שהיא שונאת איך היא נראית בג\'ינס.',a:'ok',e:'רגעים כאלה שכיחים בגיל ההתבגרות. שימו לב רק אם זה הופך לעיסוק יומיומי, לשקילות חוזרות או לשינוי באכילה.'},
+    {s:'עומר, בן 16, ממשיך לרוץ כל יום גם עם קרסול נקוע, ונלחץ מאוד כשהוא מפספס אימון.',a:'check',e:'ספורט הוא בריא. אימון שנמשך גם כשהגוף פצוע, ומצוקה כשמפספסים אותו, הם סימן לנוקשות שכדאי לבדוק.'},
+    {s:'שירה, בת 13, דילגה על ארוחת ערב כי אכלה הרבה אצל חברה.',a:'ok',e:'דילוג מזדמן על ארוחה עם סיבה ברורה הוא חלק רגיל מהחיים. מה שמדאיג הוא דילוג קבוע עם תירוצים.'},
+    {s:'יואב, בן 12, אוכל הרבה יותר מבעבר. בחצי השנה האחרונה הוא גבה בחמישה סנטימטרים.',a:'ok',e:'בקפיצת גדילה הגוף צריך הרבה יותר אנרגיה, והתיאבון עולה בהתאם. זה תקין.'},
+    {s:'אחרי ארוחות ליה הולכת מיד לשירותים, ופעם אחת שמעתם אותה מקיאה.',a:'check',e:'הקאה אחרי אוכל היא תמיד סיבה לבדוק, גם אם זה קרה רק כמה פעמים.'},
+    {s:'בעקומת הגדילה של דניאל, המשקל ירד בתוך שנה מתחת לשני קווי אחוזון.',a:'check',e:'ירידה שחוצה קווי אחוזון היא סימן שרופאים מתייחסים אליו ברצינות, גם אם הילד לא נראה רזה.'}
+  ];
+  var gi=0,res=[];
+  var game=$('#game');
+  function meter(){return '<div class="meter" aria-hidden="true">'+scenes.map(function(_,k){return '<i class="'+(k<res.length?(res[k]?'ok':'miss'):k===gi?'now':'')+'"></i>'}).join('')+'</div>'}
+  function drawScene(){
+    if(gi>=scenes.length){
+      var good=res.filter(Boolean).length;
+      game.innerHTML=meter()+'<h3>זיהיתם נכון '+good+' מתוך '+scenes.length+'</h3><p>הכלל שחוזר בכל המצבים: מה שמבדיל בין שלב רגיל לבין סיבה לבדוק הוא כמה זמן זה נמשך, כמה זה נוקשה ומה המחיר. ואם יש ספק, בודקים.</p><div class="choices"><button type="button" class="btn solid" id="gNext">לשלוש השאלות</button><button type="button" class="btn" id="gAgain">שוב מההתחלה</button></div>';
+      $('#gAgain').onclick=function(){gi=0;res=[];drawScene();game.focus()};
+      $('#gNext').onclick=function(){$('#three').scrollIntoView()};
+      return;
+    }
+    var sc=scenes[gi];
+    game.innerHTML=meter()+'<span class="step-count">מצב '+(gi+1)+' מתוך '+scenes.length+'</span><p class="scene">'+esc(sc.s)+'</p><div class="choices"><button type="button" class="btn" data-a="ok">נשמע תקין</button><button type="button" class="btn warm" data-a="check">כדאי לבדוק</button></div><div id="gOut"></div>';
+    [].forEach.call(game.querySelectorAll('[data-a]'),function(b){b.onclick=function(){answer(b.getAttribute('data-a'))}});
+  }
+  function answer(a){
+    var sc=scenes[gi],right=a===sc.a;
+    res.push(right);
+    [].forEach.call(game.querySelectorAll('[data-a]'),function(b){b.disabled=true});
+    $('#gOut').innerHTML='<div class="verdict '+(sc.a==='ok'?'good':'check')+'"><b>'+(right?'נכון. ':'לא בדיוק. ')+(sc.a==='ok'?'בדרך כלל תקין':'סיבה לבדוק')+'</b><p>'+esc(sc.e)+'</p></div><div class="choices" style="margin-top:.8rem"><button type="button" class="btn solid" id="gGo">'+(gi===scenes.length-1?'לסיכום':'למצב הבא')+'</button></div>';
+    game.querySelector('.meter').outerHTML=meter();
+    var go=$('#gGo');go.focus();go.onclick=function(){gi++;drawScene();var b=game.querySelector('button');if(b)b.focus()};
+  }
+  drawScene();
+
+  /* wizard */
+  var qs=[
+    {q:'האם זה נמשך?',h:'כמה שבועות, ולא רק כמה ימים.'},
+    {q:'האם זה נוקשה?',h:'הילד נלחץ או כועס כשמשהו משתבש בסדר האכילה או האימונים.'},
+    {q:'האם יש לזה מחיר?',h:'פגיעה בבריאות, בגדילה, בקשר עם חברים או בלימודים.'}
+  ];
+  var wi=0,wa=[],wiz=$('#wiz');
+  function drawWiz(){
+    if(wi<qs.length){
+      wiz.innerHTML='<span class="step-count">שאלה '+(wi+1)+' מתוך 3</span><p class="q">'+qs[wi].q+'</p><p>'+qs[wi].h+'</p><div class="choices"><button type="button" class="btn solid" data-v="y">כן</button><button type="button" class="btn" data-v="n">לא</button><button type="button" class="btn" data-v="u">לא בטוח</button></div>';
+      [].forEach.call(wiz.querySelectorAll('[data-v]'),function(b){b.onclick=function(){wa[wi]=b.getAttribute('data-v');wi++;drawWiz();var f=wiz.querySelector('button');if(f)f.focus()}});
+      return;
+    }
+    var yes=wa.indexOf('y')>-1,unsure=wa.indexOf('u')>-1,html;
+    if(yes) html='<p class="q">כדאי לקבוע תור לרופא הילדים או לרופא המשפחה בימים הקרובים.</p><p>אמרו לרופא במפורש שאתם חוששים מהפרעת אכילה, והביאו את הסיכום מרשימת הסימנים. בינתיים, עברו על פרק "איך פותחים שיחה".</p>';
+    else if(unsure) html='<p class="q">כשיש ספק, בודקים.</p><p>ביקור אצל רופא לא מזיק, וגם תשובה מרגיעה היא תוצאה טובה. אפשר גם להמשיך לשים לב שבוע־שבועיים ולענות שוב.</p>';
+    else html='<p class="q">כרגע זה לא נשמע מדאיג.</p><p>המשיכו לשים לב. אם משהו משתנה, חזרו לשאלות. אם הדאגה לא מרפה, מותר לבדוק גם בלי סיבה "מספיק טובה".</p>';
+    wiz.innerHTML='<div class="result">'+html+'</div><div class="rule"><strong>תמיד סיבה לבדוק:</strong> הקאה אחרי אוכל, או שימוש במשלשלים כדי לרדת במשקל, גם אם זה קרה רק כמה פעמים.</div><div class="choices"><button type="button" class="btn" id="wAgain">לענות שוב</button></div>';
+    $('#wAgain').onclick=function(){wi=0;wa=[];drawWiz();wiz.querySelector('button').focus()};
+  }
+  drawWiz();
+
+  /* signs */
+  var groups=[
+    {h:'בהתנהגות',i:['מדלג על ארוחות או מתרץ שכבר אכל','נמנע מארוחות משפחתיות או מאירועים עם אוכל','מוציא פתאום סוגי מזון שלמים מהתפריט','טקסים באכילה: חיתוך לחתיכות זעירות, אכילה איטית מאוד','הולך לשירותים מיד אחרי האוכל','ספורט מופרז, גם כשחולה או פצוע','כמויות אוכל נעלמות, עטיפות מוסתרות','נשקל שוב ושוב או בודק את הגוף במראה']},
+    {h:'בגוף',i:['שינוי מהיר במשקל, או הפסקה בגדילה','סחרחורות או התעלפות','קר לו כל הזמן','אצל נערות: הפסקה של המחזור החודשי','פצעים או יבלות על גב כף היד','נפיחות בלחיים או בלסת','עייפות, עור יבש, נשירת שיער','כאבי בטן ועצירות חוזרים']},
+    {h:'ברגש ובמחשבה',i:['עיסוק רב בקלוריות, במשקל ובדיאטות','ביקורת קשה על הגוף ועל המראה','מתח או עצבנות סביב ארוחות','התרחקות מחברים','מצב רוח ירוד, חרדה או רגזנות','שלמותנות (פרפקציוניזם) ונוקשות','לובש בגדים רחבים כדי להסתיר את הגוף']}
+  ];
+  var gwrap=$('#groups');
+  groups.forEach(function(g,gk){
+    var d=document.createElement('fieldset');d.className='group';d.style.cssText='border:0;margin:0;padding:0';
+    d.innerHTML='<legend style="padding:0"><h3>'+g.h+'</h3></legend>'+g.i.map(function(t,k){return '<label><input type="checkbox" id="sg'+gk+'_'+k+'" data-g="'+gk+'"> '+esc(t)+'</label>'}).join('');
+    gwrap.appendChild(d);
+  });
+  var boxes=[].slice.call(gwrap.querySelectorAll('input'));
+  function tally(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    $('#count').textContent=n;
+    $('#countText').textContent=n===0?'סימנים מסומנים. סמנו את מה שראיתם בשבועות האחרונים.':n<3?'סימנים מסומנים. עברו על שלוש השאלות: האם זה נמשך, נוקשה, ויש לזה מחיר?':'סימנים מסומנים. זו הצטברות שמצדיקה בדיקה אצל רופא, במיוחד אם היא נמשכת כמה שבועות.';
+  }
+  boxes.forEach(function(b){b.onchange=tally});tally();
+  $('#clearSigns').onclick=function(){boxes.forEach(function(b){b.checked=false});$('#since').value='';$('#sumBox').hidden=true;tally()};
+  $('#makeSum').onclick=function(){
+    var lines=['סיכום לפגישה עם הרופא','',];
+    groups.forEach(function(g,gk){
+      var c=boxes.filter(function(b){return b.checked&&b.getAttribute('data-g')==gk}).map(function(b){return '- '+b.parentNode.textContent.trim()});
+      if(c.length){lines.push(g.h+':');lines=lines.concat(c);lines.push('')}
+    });
+    if(lines.length===2)lines.push('לא סומנו סימנים. אפשר לכתוב כאן במילים שלכם מה מדאיג אתכם.','');
+    var s=$('#since').value;lines.push('כמה זמן זה נמשך: '+(s||'לא בטוח'));
+    lines.push('','מה עוד חשוב לי לספר לרופא:','');
+    $('#sumText').value=lines.join('\n');$('#sumBox').hidden=false;$('#sumText').focus();
+  };
+  $('#copySum').onclick=function(){copyText($('#sumText').value,this,$('#sumText'))};
+
+  /* flips */
+  var flips=[
+    ['את נראית רזה מדי.','שמתי לב שבשבועות האחרונים את מדלגת על ארוחת צהריים, ואני דואג לך.'],
+    ['פשוט תאכל!','אני רואה שקשה לך עם האוכל עכשיו. אני כאן, ונעבור את זה ביחד.'],
+    ['יפה, ירדת קצת במשקל.','כיף לראות אותך צוחקת היום. (מחמאות על מה שהוא עושה ומי שהוא, לא על הגוף.)'],
+    ['למה את עושה לנו את זה?','אני לא כועס עלייך. אני דואג, ולכן קבעתי לנו תור לרופא.'],
+    ['אם תסיים את הצלחת, תקבל…','אנחנו לא מתמקחים על אוכל. בוא נלך לרופא ונבין יחד מה יעזור.']
+  ];
+  var fw=$('#flips');
+  flips.forEach(function(f){
+    var b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="face front"><span class="lbl">במקום לומר</span><q>'+esc(f[0])+'</q><span class="hint">לחצו לניסוח אחר</span></span><span class="face back"><span class="lbl">נסו לומר</span><q>'+esc(f[1])+'</q><span class="hint">לחצו לחזרה</span></span>';
+    b.onclick=function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on)};
+    fw.appendChild(b);
+  });
+
+  /* myths */
+  var myths=[
+    {s:'רק נערות סובלות מהפרעות אכילה.',t:false,e:'גם בנים וגברים, בכל גיל ובכל רקע. אצל בנים זה מתבטא לפעמים בעיסוק מופרז בשרירים ובאימונים, ולכן מאבחנים אותם מאוחר יותר.'},
+    {s:'ילד במשקל תקין יכול להיות חולה מאוד.',t:true,e:'רוב האנשים עם הפרעת אכילה אינם רזים במיוחד. אי אפשר לזהות את המחלה לפי המראה.'},
+    {s:'זה שלב שעובר מעצמו.',t:false,e:'הפרעת אכילה היא מחלה עם גורמים ביולוגיים, נפשיים וסביבתיים. היא לא חולפת מעצמה ומצריכה טיפול מקצועי.'},
+    {s:'הורים יכולים להיות חלק מרכזי בטיפול.',t:true,e:'הורים לא גורמים להפרעת אכילה. אצל ילדים ומתבגרים, טיפול שבו ההורים שותפים פעילים הוא מהגישות היעילות ביותר.'},
+    {s:'אם הוא אוכל, הכול בסדר.',t:false,e:'בבולימיה ובאכילה בולמוסית הילד אוכל, לפעמים הרבה. מה שקובע הוא היחס לאוכל ולגוף, ולא רק הכמות.'}
+  ];
+  var ml=$('#mythList');
+  myths.forEach(function(m){
+    var d=document.createElement('div');d.className='myth';
+    d.innerHTML='<p class="st">'+esc(m.s)+'</p><div class="choices"><button type="button" class="btn" data-t="1">נכון</button><button type="button" class="btn warm" data-t="0">לא נכון</button></div><p class="ans" aria-live="polite" hidden></p>';
+    [].forEach.call(d.querySelectorAll('[data-t]'),function(b){b.onclick=function(){
+      var guess=b.getAttribute('data-t')==='1',ans=d.querySelector('.ans');
+      ans.innerHTML='<b>'+(guess===m.t?'צדקתם. ':'לא בדיוק. ')+(m.t?'זה נכון.':'זה לא נכון.')+'</b> '+esc(m.e);
+      ans.hidden=false;
+      [].forEach.call(d.querySelectorAll('[data-t]'),function(x){x.disabled=true});
+    }});
+    ml.appendChild(d);
+  });
+
+  /* copy numbers */
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(el){
+    var w=document.createElement('span');w.className='numrow';el.parentNode.insertBefore(w,el);w.appendChild(el);
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='העתקה';
+    b.onclick=function(){copyText(el.getAttribute('data-copy'),b,el)};w.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
